@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Story ❤️</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#2b0d18,#5b1730,#12040b);
+    font-family: Georgia,serif;
+    overflow: hidden;
+}
+
+/* FLOATING HEARTS */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: #ff4d6d;
+    opacity: .6;
+    animation: float linear infinite;
+}
+
+@keyframes float {
+
+    0% {
+        transform: translateY(0) scale(.5) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translateY(-120vh) scale(1.4) rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+/* OPENING MENU */
+
+.menu {
+    z-index: 2;
+    width: min(90vw,850px);
+    padding: 35px 20px;
+    text-align: center;
+    color: #efe7d6;
+    background: linear-gradient(135deg,#b71c1c,#6a0000);
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.5);
+}
+
+.menu h1 {
+    font-size: clamp(28px,5vw,45px);
+}
+
+.menu p {
+    font-size: 18px;
+}
+
+.options {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.option {
+    width: 220px;
+    padding: 25px 15px;
+    border: 2px solid #f5d6d6;
+    border-radius: 12px;
+    background: rgba(255,255,255,.12);
+    color: white;
+    cursor: pointer;
+    font-family: Georgia,serif;
+    transition: .3s;
+}
+
+.option:hover {
+    transform: translateY(-7px);
+    background: rgba(255,255,255,.25);
+}
+
+.option h2 {
+    margin: 5px;
+}
+
+/* BOOK */
+
+.book {
+    display: none;
+    width: min(90vw,1000px);
+    aspect-ratio: 4/3;
+    position: relative;
+    perspective: 2000px;
+    z-index: 2;
+}
+
+.page {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.4);
+    transform-origin: left;
+    transition: transform .8s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.page img {
+    width: 96%;
+    height: 96%;
+    object-fit: contain;
+    background: #f5f5f5;
+    border: 8px solid white;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.25);
+}
+
+/* COVER AND ENDING */
+
+.cover, .last {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,#b71c1c,#6a0000);
+    color: #efe7d6;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.cover h1, .last h1 {
+    font-size: clamp(25px,4vw,40px);
+}
+
+.cover h2, .last h2 {
+    font-size: clamp(20px,3vw,30px);
+}
+
+.cover p, .last p {
+    font-size: clamp(14px,2vw,19px);
+}
+
+/* FLIP ANIMATION */
+
+.flipped {
+    transform: rotateY(-180deg);
+}
+
+/* BUTTONS */
+
+.controls {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    z-index: 3;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding: 0 10px;
+}
+
+button {
+    padding: 11px 18px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: Georgia,serif;
+    transition: .2s;
+}
+
+button:hover {
+    transform: scale(1.04);
+}
+
+.controls button {
+    background: rgba(255, 255, 255, 0.02);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.controls button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: scale(1.04);
+}
+
+.action-btn {
+    background: #f5d6d6;
+    color: #6a0000;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    .book {
+        width: 94vw;
+    }
+
+    .controls {
+        bottom: 12px;
+    }
+
+    button {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+
+    .menu {
+        padding: 25px 12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+
+<div class="hearts" id="hearts"></div>
+
+<!-- OPENING PAGE -->
+
+<div class="menu" id="menu">
+
+    <h1>📖 Our Story ❤️</h1>
+
+    <p>Every page holds a memory...</p>
+
+    <p>Choose where you want to begin!</p>
+
+    <div class="options">
+
+        <button class="option" onclick="startPart(1)">
+
+            <h2>Part I ❤️</h2>
+
+            <p>Our First Memories</p>
+
+        </button>
+
+        <button class="option" onclick="startPart(2)">
+
+            <h2>Part II 💖</h2>
+
+            <p>More Memories Together</p>
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- BOOK -->
+
+<div class="book" id="book"></div>
+
+<!-- NAVIGATION BUTTONS -->
+
+<div class="controls" id="controls">
+
+    <button onclick="goHome()">⌂ Parts</button>
+
+    <button onclick="prev()">◀ Prev</button>
+
+    <button onclick="next()">Next ▶</button>
+
+</div>
+
+<script>
+
+const book = document.getElementById("book");
+
+const menu = document.getElementById("menu");
+
+const controls = document.getElementById("controls");
+
+let pages = [];
+
+let current = 0;
+
+
+/* CREATE PAGE */
+
+function addPage(content) {
+
+    let p = document.createElement("div");
+
+    p.className = "page";
+
+    p.innerHTML = content;
+
+    p.style.zIndex = 100 - pages.length;
+
+    book.appendChild(p);
+
+    pages.push(p);
+
+}
+
+
+/* START SELECTED PART */
+
+function startPart(part) {
+
+    pages = [];
+
+    current = 0;
+
+    book.innerHTML = "";
+
+    menu.style.display = "none";
+
+    book.style.display = "block";
+
+    controls.style.display = "flex";
+
+
+    /* ==========================
+       PART I
+    ========================== */
+
+    if (part === 1) {
+
+        // PART I COVER
+
+        addPage(`
+
+            <div class="cover">
+
+                <h1>📖 Our Story</h1>
+
+                <h2>Part I ❤️</h2>
+
+                <p>Every page holds a memory...</p>
+
+            </div>
+
+        `);
+
+
+        // PART I PHOTOS: 1.jpeg TO 9.jpeg
+
+        for (let i = 1; i <= 9; i++) {
+
+            addPage(`
+
+                <img
+                    src="photos/${i}.jpeg"
+                    onerror="this.onerror=null;this.src='photos/${i}.jpg'"
+                    alt="Our Memory ${i}">
+
+            `);
+
+        }
+
+
+        // PART I ENDING
+
+        addPage(`
+
+            <div class="last">
+
+                <h1>And the Story Continues... ❤️</h1>
+
+                <h2>Ready for Part II?</h2>
+
+                <p>Because there are many more memories to make!</p>
+
+                <button class="action-btn" onclick="goToPart2()">
+
+                    Continue to Part II 💖
+
+                </button>
+
+            </div>
+
+        `);
+
+    }
+
+
+    /* ==========================
+       PART II
+    ========================== */
+
+    else if (part === 2) {
+
+        // PART II COVER
+
+        addPage(`
+
+            <div class="cover">
+
+                <h1>📖 Our Story</h1>
+
+                <h2>Part II 💖</h2>
+
+                <p>Another chapter, another set of memories...</p>
+
+            </div>
+
+        `);
+
+
+        // PART II PHOTOS: 10.jpg TO 17.jpg
+
+        for (let i = 10; i <= 17; i++) {
+
+            addPage(`
+
+                <img
+                    src="photos/part2/${i}.jpg"
+                    alt="Part II Memory ${i}">
+
+            `);
+
+        }
+
+
+        // PART II ENDING
+
+        addPage(`
+
+            <div class="last">
+
+                <h1>Stay Tuned... ❤️</h1>
+
+                <h2>Our Story - Part III 💕</h2>
+
+                <p>The best chapters are yet to come.</p>
+
+                <p>Until then, let's keep making memories! ❤️</p>
+
+                <button class="action-btn" onclick="goHome()">
+
+                    Back to Our Story 📖
+
+                </button>
+
+            </div>
+
+        `);
+
+    }
+
+
+    update();
+
+}
+
+
+/* GO FROM PART I TO PART II */
+
+function goToPart2() {
+
+    startPart(2);
+
+}
+
+
+/* RETURN TO OPENING PAGE */
+
+function goHome() {
+
+    book.style.display = "none";
+
+    controls.style.display = "none";
+
+    menu.style.display = "block";
+
+    book.innerHTML = "";
+
+    pages = [];
+
+    current = 0;
+
+}
+
+
+/* NEXT PAGE */
+
+function next() {
+
+    if (current < pages.length - 1) {
+
+        current++;
+
+        update();
+
+    }
+
+}
+
+
+/* PREVIOUS PAGE */
+
+function prev() {
+
+    if (current > 0) {
+
+        current--;
+
+        update();
+
+    }
+
+}
+
+
+/* PAGE FLIPPING */
+
+function update() {
+
+    pages.forEach((p, i) => {
+
+        p.classList.toggle("flipped", i < current);
+
+    });
+
+}
+
+
+/* KEYBOARD NAVIGATION */
+
+document.addEventListener("keydown", e => {
+
+    if (book.style.display === "block") {
+
+        if (e.key === "ArrowRight") next();
+
+        if (e.key === "ArrowLeft") prev();
+
+    }
+
+});
+
+
+/* FLOATING HEARTS */
+
+const hearts = document.getElementById("hearts");
+
+for (let i = 0; i < 45; i++) {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = ["❤️","💖","💕","💗"][
+
+        Math.floor(Math.random() * 4)
+
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration = (8 + Math.random() * 10) + "s";
+
+    heart.style.animationDelay = Math.random() * 10 + "s";
+
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    hearts.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
